@@ -1,0 +1,27 @@
+# Java
+java/build/
+java/dist/*.jar
+*.class
+
+# .NET
+dotnet/bin/
+dotnet/obj/
+dotnet/publicar/
+
+# Distribución y releases
+dist/
+*.zip
+*.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editores y sistema
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
