@@ -91,3 +91,20 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`iniciar.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/paginas-amarillas-carabanchel.cmd` / `windows/paginas-amarillas-carabanchel.ps1`, o el proyecto .NET: `dotnet/PaginasAmarillasCarabanchel.csproj` | `powershell -ExecutionPolicy Bypass -File windows\paginas-amarillas-carabanchel.ps1 --list` · `windows\paginas-amarillas-carabanchel.cmd` |
+| Android (APK) | `android/paginas-amarillas-carabanchel.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/paginas-amarillas-carabanchel.sh` | `bash termux/paginas-amarillas-carabanchel.sh --install` · `bash termux/paginas-amarillas-carabanchel.sh --list` · `bash termux/paginas-amarillas-carabanchel.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/paginas-amarillas-carabanchel · GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-carabanchel
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
