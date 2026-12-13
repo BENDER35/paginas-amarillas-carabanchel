@@ -8,7 +8,9 @@ GL_URL="https://gitlab.com/BENDER_5000/paginas-amarillas-carabanchel.git"
 ESPERAR="${1:-}"
 
 leer_sha() {
-  git ls-remote "$1" refs/heads/main | awk '{print $1}' | head -1
+  local sha_main=$(git ls-remote "$1" refs/heads/main 2>/dev/null | awk '{print $1}' | head -1)
+  local sha_master=$(git ls-remote "$1" refs/heads/master 2>/dev/null | awk '{print $1}' | head -1)
+  if [ -n "$sha_main" ]; then echo "$sha_main"; elif [ -n "$sha_master" ]; then echo "$sha_master"; else echo ""; fi
 }
 
 if [ "$ESPERAR" = "--esperar" ]; then

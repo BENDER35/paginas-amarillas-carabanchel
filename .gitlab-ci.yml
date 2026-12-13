@@ -1,0 +1,25 @@
+stages:
+  - mirror
+
+mirror_to_github:
+  stage: mirror
+  image: node:latest
+  script:
+    - echo "Mirroring to GitHub..."
+    - |
+      GH_SHA=$(git rev-parse HEAD)
+      echo "Current SHA: $GH_SHA"
+    - |
+      GL_SHA=$(git ls-remote https://gitlab.com/BENDER_5000/paginas-amarillas-carabanchel.git refs/heads/master | awk '{print $1}')
+      echo "GitLab SHA: $GL_SHA"
+    - |
+      if [ "$GH_SHA" != "$GL_SHA" ]; then
+        echo "SHAs differ, pushing to GitHub..."
+        git push https://gh-mirror-token@github.com/BENDER35/paginas-amarillas-carabanchel.git master
+      else
+        echo "SHAs are up to date. No push needed."
+      fi
+  only:
+    - master
+  variables:
+    GH_MIRROR_TOKEN: "$GH_MIRROR_TOKEN"

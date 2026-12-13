@@ -1,0 +1,45 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Get GitLab SHA
+        id: get_sha
+        run: |
+          GH_SHA=$(git rev-parse HEAD)
+          echo "github_sha=$GH_SHA" >> $GITHUB_OUTPUT
+
+      - name: Compare SHAs
+        id: compare
+        run: |
+          GL_SHA=$(git ls-remote https://gitlab.com/BENDER_5000/paginas-amarillas-carabanchel.git refs/heads/master | awk '{print $1}')
+          echo "gitlab_sha=$GL_SHA"
+          if [ "$GH_SHA" = "$GL_SHA" ]; then
+            echo "shas_match=true" >> $GITHUB_OUTPUT
+          else
+            echo "shas_match=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Push to GitLab if different
+        if: steps.compare.outputs.shas_match == 'false'
+        run: |
+          git push https://gitlab-push-token@gitlab.com/BENDER_5000/paginas-amarillas-carabanchel.git master
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+
+      - name: Comment on mismatch
+        if: steps.compare.outputs.shas_match == 'false'
+        run: |
+          echo "GitHub and GitLab SHAs differ. Manual sync may be needed." 

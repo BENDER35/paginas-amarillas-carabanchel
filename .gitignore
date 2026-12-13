@@ -25,3 +25,7 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+sos_out/
+__pycache__/
+*.class
