@@ -21,6 +21,7 @@ function draw(){
   list.innerHTML=CMDS.map(c=>'<div class="card"><b>'+esc(c.name)+'</b><div class="kind">'+esc(c.kind)+'</div>'+
     '<div class="btns"><button onclick="run('+c.index+')">Ejecutar en Termux</button>'+
     '<button class="ghost" onclick="copy('+c.index+')">Copiar comando</button>'+
+    '<button class="ghost" onclick="updateDb()">Actualizar base de datos</button>'+
     '<a class="btn ghost" href="https://github.com/BENDER35/paginas-amarillas-carabanchel" target="_blank">GitHub</a>'+
     '<a class="btn ghost" href="https://gitlab.com/BENDER_5000/paginas-amarillas-carabanchel" target="_blank">GitLab</a></div></div>').join('');
 }
@@ -28,5 +29,6 @@ function base(){return window.AndroidBridge?AndroidBridge.termuxCommand():'bash 
 function cmd(i){return base()+' --run '+(i+1)}
 function run(i){const c=cmd(i); if(window.AndroidBridge)AndroidBridge.runInTermux(c); else alert(c)}
 function copy(i){const c=cmd(i); if(navigator.clipboard) navigator.clipboard.writeText(c); else prompt('Copia el comando:',c);}
+function updateDb(){const b=base(); const c=b.replace(/ && bash .*$/,'') + ' && echo "Base de datos actualizada correctamente."'; if(window.AndroidBridge)AndroidBridge.runInTermux(c); else alert('Ejecuta en Termux para actualizar la base de datos:\n\n'+c);}
 draw();
 </script></body></html>
